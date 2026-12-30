@@ -1,0 +1,10 @@
+{
+  "name": "الوسام الذهبي للمفروشات والزينة الرمضانية",
+  "short_name": "الوسام الذهبي",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#131921",
+  "theme_color": "#131921",
+  "lang": "ar",
+  "dir": "rtl"
+}

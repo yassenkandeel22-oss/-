@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الوسام الذهبي للمفروشات والزينة الرمضانية</title>
+  <meta name="description" content="متجر الوسام الذهبي للمفروشات والزينة الرمضانية - فوانيس، خيامية، مفارش سفرة، وأطقم تقديم بأفضل الأسعار مع توصيل سريع ودفع عند الاستلام أو محفظة أو إنستا باي." />
+  <meta name="theme-color" content="#131921" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="الوسام الذهبي" />
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #131921;
+      --navy-light: #232f3e;
+      --amber: #febd69;
+      --amber-dark: #f3a847;
+      --gold: #d4af37;
+      --bg: #eaeded;
+      --white: #ffffff;
+      --text: #0f1111;
+      --muted: #565959;
+      --green: #007600;
+      --red: #b12704;
+      --border: #ddd;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    a { text-decoration: none; color: inherit; }
+    button, input, select, textarea { font-family: 'Cairo', sans-serif; }
+
+    /* Header */
+    .top-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      display: flex; align-items: center; justify-content: center;
+      color: #131921; font-size: 18px; font-weight: 800;
+    }
+    .brand-text h1 { margin: 0; font-size: 16px; font-weight: 800; color: #f5d76e; line-height: 1.2; }
+    .brand-text span { font-size: 11px; color: #ccc; display: block; }
+
+    .search-bar {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar button {
+      background: var(--amber);
+      border: none;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #111;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-header {
+      background: transparent;
+      border: 1px solid #3a4553;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-cart {
+      background: var(--amber);
+      color: #111;
+      border: none;
+      font-weight: 800;
+    }
+    .badge {
+      background: var(--red);
+      color: #fff;
+      border-radius: 99px;
+      padding: 1px 6px;
+      font-size: 11px;
+    }
+
+    /* Subnav */
+    .subnav {
+      background: var(--navy-light);
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .cat-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #eee;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(120deg, #0b3d2e, #131921);
+      color: #fff;
+      padding: 24px 16px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero h2 { margin: 0 0 6px; color: #f5d76e; font-size: 22px; }
+    .hero p { margin: 0; font-size: 14px; color: #e2e8f0; }
+
+    /* Container & Grid */
+    .container { max-width: 1200px; margin: 16px auto; padding: 0 12px; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e5e7eb;
+    }
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #f8f9fa;
+      margin-bottom: 10px;
+    }
+    .card-cat { font-size: 11px; color: var(--muted); }
+    .card-title { font-size: 15px; font-weight: 700; margin: 4px 0; line-height: 1.4; }
+    .card-stars { color: #ffa41c; font-size: 13px; margin-bottom: 6px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .price { font-size: 18px; font-weight: 800; color: var(--text); }
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .stock { font-size: 12px; color: var(--green); margin-bottom: 10px; }
+    .btn-add {
+      width: 100%;
+      background: #ffd814;
+      border: 1px solid #fcd200;
+      border-radius: 20px;
+      padding: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .btn-buy {
+      width: 100%;
+      background: #ffa41c;
+      border: 1px solid #ff8f00;
+      border-radius: 20px;
+      padding: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 10px;
+      padding: 18px;
+      position: relative;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .modal-header h3 { margin: 0; font-size: 17px; }
+    .close-btn {
+      background: #eee; border: none; border-radius: 50%;
+      width: 30px; height: 30px; cursor: pointer; font-weight: 800;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px;
+    }
+
+    /* Cart items */
+    .cart-item {
+      display: flex; gap: 10px; align-items: center;
+      border-bottom: 1px solid #eee; padding: 8px 0;
+    }
+    .cart-item img { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; }
+    .cart-item-info { flex: 1; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-controls button { width: 26px; height: 26px; border: 1px solid #ccc; background: #f8f8f8; border-radius: 4px; cursor: pointer; }
+    .pay-box {
+      background: #f0f9ff; border: 1px solid #bae6fd; padding: 10px; border-radius: 6px;
+      font-size: 13px; margin-top: 8px; display: none;
+    }
+    .pay-box.show { display: block; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 12px;
+      background: var(--navy);
+      color: #ccc;
+      font-size: 13px;
+      margin-top: 30px;
+    }
+    .admin-lock {
+      cursor: pointer;
+      opacity: 0.4;
+      margin-right: 6px;
+      font-size: 14px;
+    }
+    .admin-banner {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .admin-banner.show { display: flex; }
+
+    /* Install Banner */
+    #installBanner {
+      position: fixed;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 150;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border: 1px solid var(--gold);
+    }
+    #installBanner button {
+      background: var(--amber);
+      color: #111;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="top-header">
+    <div class="header-row">
+      <div class="brand" onclick="filterCategory('الكل')">
+        <div class="brand-icon">☽</div>
+        <div class="brand-text">
+          <h1>الوسام الذهبي</h1>
+          <span>للمفروشات والزينة الرمضانية</span>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="ابحث عن فوانيس، مفارش، خيامية..." oninput="renderProducts()" />
+        <button onclick="renderProducts()">بحث</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-header btn-cart" onclick="openCart()">
+          🛒 السلة <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subnav -->
+  <nav class="subnav" id="catNav"></nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>أهلاً بكم في الوسام الذهبي للمفروشات والزينة الرمضانية</h2>
+    <p>اطلب أونلاين بسهولة — الدفع عند الاستلام أو محفظة إلكترونية أو إنستا باي</p>
+  </section>
+
+  <!-- Main -->
+  <main class="container">
+    <div class="admin-banner" id="adminBanner">
+      <span><strong>وضع الإدارة مفعّل</strong> — يمكنك إضافة وحذف المنتجات وتعديل الإعدادات</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-header" style="background:#0f766e; border:none;" onclick="openModal('productModal')">+ إضافة منتج</button>
+        <button class="btn-header" style="background:#1d4ed8; border:none;" onclick="openSettings()">⚙ الإعدادات</button>
+        <button class="btn-header" style="background:#b91c1c; border:none;" onclick="logoutAdmin()">خروج</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة © 2026 الوسام الذهبي للمفروشات والزينة الرمضانية
+    <span class="admin-lock" title="إدارة المتجر" onclick="promptAdminLogin()">🔒</span>
+  </footer>
+
+  <!-- Install App Banner -->
+  <div id="installBanner">
+    <span>ثبّت تطبيق <strong>الوسام الذهبي</strong> على موبايلك</span>
+    <button id="installBtn">تثبيت التطبيق</button>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin-top:12px; font-size:15px;">
+        <div>المجموع الفرعي: <strong id="subTotal">0</strong> ج.م</div>
+        <div>الشحن: <strong id="shippingCost">0</strong> ج.م</div>
+        <div style="font-size:17px; color:var(--red); margin-top:4px;">الإجمالي النهائي: <strong id="grandTotal">0</strong> ج.م</div>
+      </div>
+
+      <hr style="margin:14px 0; border:none; border-top:1px solid #eee;">
+      <h4 style="margin:0 0 8px;">بيانات التوصيل والدفع</h4>
+      <div class="form-group">
+        <label>الاسم بالكامل</label>
+        <input type="text" id="custName" placeholder="اكتب اسمك" />
+      </div>
+      <div class="form-group">
+        <label>رقم الموبايل / واتساب</label>
+        <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label>العنوان بالتفصيل</label>
+        <textarea id="custAddress" rows="2" placeholder="المحافظة - المدينة - الشارع"></textarea>
+      </div>
+      <div class="form-group">
+        <label>طريقة الدفع</label>
+        <select id="payMethod" onchange="togglePayInfo()">
+          <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+          <option value="محفظة إلكترونية">محفظة إلكترونية (فودافون/اتصالات/أورنج كاش)</option>
+          <option value="إنستا باي">إنستا باي (InstaPay)</option>
+        </select>
+        <div id="walletBox" class="pay-box">رقم التحويل للمحفظة: <strong id="walletNumDisplay"></strong></div>
+        <div id="instaBox" class="pay-box">حساب إنستا باي: <strong id="instaDisplay"></strong></div>
+      </div>
+      <button class="btn-buy" onclick="submitOrder()">تأكيد الطلب وإرساله على واتساب</button>
+    </div>
+  </div>
+
+  <!-- Add Product Modal (Admin) -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>إضافة منتج جديد</h3>
+        <button class="close-btn" onclick="closeModal('productModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>اسم المنتج</label>
+        <input type="text" id="pTitle" placeholder="مثال: فانوس رمضان خشبي ليزر" />
+      </div>
+      <div class="form-group">
+        <label>القسم</label>
+        <select id="pCat">
+          <option value="مفروشات وسفرة">مفروشات وسفرة</option>
+          <option value="فوانيس وزينة">فوانيس وزينة</option>
+          <option value="خيامية ووسائد">خيامية ووسائد</option>
+          <option value="أطقم تقديم">أطقم تقديم</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>السعر الحالي (ج.م)</label>
+        <input type="number" id="pPrice" placeholder="250" />
+      </div>
+      <div class="form-group">
+        <label>السعر قبل الخصم (اختياري)</label>
+        <input type="number" id="pOldPrice" placeholder="320" />
+      </div>
+      <div class="form-group">
+        <label>رابط الصورة أو اختر صورة من الموبايل</label>
+        <input type="text" id="pImgUrl" placeholder="https://..." />
+        <input type="file" id="pImgFile" accept="image/*" style="margin-top:6px;" />
+      </div>
+      <button class="btn-buy" onclick="addProduct()">حفظ المنتج</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Admin) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>إعدادات المتجر والدفع</h3>
+        <button class="close-btn" onclick="closeModal('settingsModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>رقم الواتساب لاستقبال الطلبات (مع كود الدولة مثل 2010...)</label>
+        <input type="text" id="sWhatsapp" />
+      </div>
+      <div class="form-group">
+        <label>رقم المحفظة الإلكترونية</label>
+        <input type="text" id="sWallet" />
+      </div>
+      <div class="form-group">
+        <label>حساب إنستا باي</label>
+        <input type="text" id="sInsta" />
+      </div>
+      <div class="form-group">
+        <label>مصاريف الشحن (ج.م)</label>
+        <input type="number" id="sShipping" />
+      </div>
+      <div class="form-group">
+        <label>كلمة سر الأدمن</label>
+        <input type="text" id="sPassword" />
+      </div>
+      <button class="btn-buy" onclick="saveSettings()">حفظ الإعدادات</button>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = ['الكل', 'مفروشات وسفرة', 'فوانيس وزينة', 'خيامية ووسائد', 'أطقم تقديم'];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: '201000000000',
+      wallet: '01000000000',
+      insta: 'alwesam@instapay',
+      shipping: 50,
+      adminPass: '1234'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, title: 'مفرش سفرة خيامية فاخر مع رانر', cat: 'مفروشات وسفرة', price: 320, oldPrice: 400, img: '' },
+      { id: 2, title: 'فانوس رمضان معدن ذهبي مضيء', cat: 'فوانيس وزينة', price: 450, oldPrice: 550, img: '' },
+      { id: 3, title: 'طقم 4 كوشن خيامية بألوان رمضانية', cat: 'خيامية ووسائد', price: 280, oldPrice: 350, img: '' },
+      { id: 4, title: 'طقم تقديم ضيافة رمضان 6 قطع', cat: 'أطقم تقديم', price: 390, oldPrice: 480, img: '' }
+    ];
+
+    let settings = JSON.parse(localStorage.getItem('wesam_settings')) || DEFAULT_SETTINGS;
+    let products = JSON.parse(localStorage.getItem('wesam_products')) || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem('wesam_cart')) || [];
+    let activeCat = 'الكل';
+    let isAdmin = sessionStorage.getItem('wesam_admin') === '1';
+
+    function fallbackImg(title) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%' height='100%' fill='#131921'/><text x='50%' y='46%' dominant-baseline='middle' text-anchor='middle' fill='#f5d76e' font-size='26' font-family='Arial'>☽ الوسام الذهبي</text><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' fill='#ffffff' font-size='16' font-family='Arial'>${title.slice(0,22)}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function renderCategories() {
+      const nav = document.getElementById('catNav');
+      nav.innerHTML = CATEGORIES.map(c =>
+        `<button class="cat-btn ${activeCat===c?'active':''}" onclick="filterCategory('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function filterCategory(cat) {
+      activeCat = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('productsGrid');
+      const filtered = products.filter(p =>
+        (activeCat === 'الكل' || p.cat === activeCat) &&
+        (!q || p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+      );
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:30px;">لا توجد منتجات مطابقة للبحث.</p>';
+        return;
+      }
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div>
+            <img src="${p.img || fallbackImg(p.title)}" alt="${p.title}" />
+            <div class="card-cat">${p.cat}</div>
+            <div class="card-title">${p.title}</div>
+            <div class="card-stars">★★★★★</div>
+            <div class="price-row">
+              <span class="price">${p.price} ج.م</span>
+              ${p.oldPrice ? `<span class="old-price">${p.oldPrice} ج.م</span>` : ''}
+            </div>
+            <div class="stock">متوفر للطلب الفوري</div>
+          </div>
+          <div>
+            <button class="btn-add" onclick="addToCart(${p.id})">أضف إلى السلة</button>
+            <button class="btn-buy" onclick="buyNow(${p.id})">اشترِ الآن</button>
+            ${isAdmin ? `<button class="btn-danger" style="width:100%;" onclick="deleteProduct(${p.id})">حذف المنتج</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveCart() {
+      localStorage.setItem('wesam_cart', JSON.stringify(cart));
+      document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function addToCart(id) {
+      const found = cart.find(i => i.id === id);
+      if (found) found.qty++;
+      else cart.push({ id, qty: 1 });
+      saveCart();
+      alert('تمت إضافة المنتج إلى السلة');
+    }
+
+    function buyNow(id) {
+      addToCart(id);
+      openCart();
+    }
+
+    function openCart() {
+      renderCart();
+      togglePayInfo();
+      openModal('cartModal');
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      if (!cart.length) {
+        box.innerHTML = '<p>السلة فارغة حالياً.</p>';
+        document.getElementById('subTotal').textContent = 0;
+        document.getElementById('shippingCost').textContent = 0;
+        document.getElementById('grandTotal').textContent = 0;
+        return;
+      }
+      let sub = 0;
+      box.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        if (!p) return '';
+        sub += p.price * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${p.img || fallbackImg(p.title)}" />
+            <div class="cart-item-info">
+              <div style="font-weight:700; font-size:14px;">${p.title}</div>
+              <div style="font-size:13px; color:#555;">${p.price} ج.م</div>
+            </div>
+            <div class="qty-controls">
+              <button onclick="changeQty(${p.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>`;
+      }).join('');
+      const ship = Number(settings.shipping || 0);
+      document.getElementById('subTotal').textContent = sub;
+      document.getElementById('shippingCost').textContent = ship;
+      document.getElementById('grandTotal').textContent = sub + ship;
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function togglePayInfo() {
+      const method = document.getElementById('payMethod').value;
+      document.getElementById('walletNumDisplay').textContent = settings.wallet;
+      document.getElementById('instaDisplay').textContent = settings.insta;
+      document.getElementById('walletBox').classList.toggle('show', method === 'محفظة إلكترونية');
+      document.getElementById('instaBox').classList.toggle('show', method === 'إنستا باي');
+    }
+
+    function submitOrder() {
+      if (!cart.length) return alert('السلة فارغة!');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pay = document.getElementById('payMethod').value;
+      if (!name || !phone || !address) return alert('برجاء إدخال الاسم ورقم الموبايل والعنوان');
+
+      let msg = `طلب جديد من متجر الوسام الذهبي:%0A`;
+      let sub = 0;
+      cart.forEach(item => {
+        const p = products.find(x => x.id === item.id);
+        if (p) {
+          msg += `- ${p.title} (الكمية: ${item.qty}) = ${p.price * item.qty} ج.م%0A`;
+          sub += p.price * item.qty;
+        }
+      });
+      const ship = Number(settings.shipping || 0);
+      msg += `%0Aالمجموع: ${sub} ج.م%0Aالشحن: ${ship} ج.م%0Aالإجمالي: ${sub + ship} ج.م%0A`;
+      msg += `طريقة الدفع: ${pay}%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالعنوان: ${address}`;
+
+      window.open(`https://wa.me/${settings.whatsapp}?text=${msg}`, '_blank');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // Admin
+    function promptAdminLogin() {
+      const pass = prompt('أدخل كلمة سر الإدارة:');
+      if (pass === settings.adminPass) {
+        isAdmin = true;
+        sessionStorage.setItem('wesam_admin', '1');
+        updateAdminUI();
+      } else if (pass !== null) {
+        alert('كلمة السر غير صحيحة');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      sessionStorage.removeItem('wesam_admin');
+      updateAdminUI();
+    }
+
+    function updateAdminUI() {
+      document.getElementById('adminBanner').classList.toggle('show', isAdmin);
+      renderProducts();
+    }
+
+    function addProduct() {
+      const title = document.getElementById('pTitle').value.trim();
+      const cat = document.getElementById('pCat').value;
+      const price = Number(document.getElementById('pPrice').value);
+      const oldPrice = Number(document.getElementById('pOldPrice').value) || 0;
+      const url = document.getElementById('pImgUrl').value.trim();
+      const file = document.getElementById('pImgFile').files[0];
+
+      if (!title || !price) return alert('برجاء إدخال اسم المنتج والسعر');
+
+      const finish = (imgData) => {
+        products.unshift({ id: Date.now(), title, cat, price, oldPrice, img: imgData });
+        localStorage.setItem('wesam_products', JSON.stringify(products));
+        document.getElementById('pTitle').value = '';
+        document.getElementById('pPrice').value = '';
+        document.getElementById('pOldPrice').value = '';
+        document.getElementById('pImgUrl').value = '';
+        document.getElementById('pImgFile').value = '';
+        closeModal('productModal');
+        renderProducts();
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = e => finish(e.target.result);
+        reader.readAsDataURL(file);
+      } else {
+        finish(url);
+      }
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('هل تريد حذف هذا المنتج؟')) return;
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem('wesam_products', JSON.stringify(products));
+      renderProducts();
+    }
+
+    function openSettings() {
+      document.getElementById('sWhatsapp').value = settings.whatsapp;
+      document.getElementById('sWallet').value = settings.wallet;
+      document.getElementById('sInsta').value = settings.insta;
+      document.getElementById('sShipping').value = settings.shipping;
+      document.getElementById('sPassword').value = settings.adminPass;
+      openModal('settingsModal');
+    }
+
+    function saveSettings() {
+      settings = {
+        whatsapp: document.getElementById('sWhatsapp').value.trim(),
+        wallet: document.getElementById('sWallet').value.trim(),
+        insta: document.getElementById('sInsta').value.trim(),
+        shipping: Number(document.getElementById('sShipping').value) || 0,
+        adminPass: document.getElementById('sPassword').value.trim() || '1234'
+      };
+      localStorage.setItem('wesam_settings', JSON.stringify(settings));
+      closeModal('settingsModal');
+      alert('تم حفظ الإعدادات بنجاح');
+    }
+
+    // Check URL for ?admin=1
+    if (window.location.search.includes('admin=1') || window.location.hash === '#admin') {
+      if (!isAdmin) promptAdminLogin();
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'flex';
+    });
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+        document.getElementById('installBanner').style.display = 'none';
+      }
+    });
+
+    renderCategories();
+    updateAdminUI();
+    saveCart();
+  </script>
+</body>
+</html>
